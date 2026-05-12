@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 
-/// 顶部工具栏：读取/应用/备份/取消/导入XML/导出XML/退出
+/// 顶部工具栏：读取/备份/恢复/撤销/退出
 class GongJu_Lan extends StatelessWidget {
   final VoidCallback? anXia_DuQu;
-  final VoidCallback? anXia_YingYong;
   final VoidCallback? anXia_BeiFen;
+  final VoidCallback? anXia_HuiFu;
   final VoidCallback? anXia_QuXiao;
-  final VoidCallback? anXia_DaoRu;
-  final VoidCallback? anXia_DaoChu;
   final VoidCallback? anXia_TuiChu;
   final bool zhengZai_JiaZai;
   final int ciTie_ShuLiang;
@@ -16,11 +14,9 @@ class GongJu_Lan extends StatelessWidget {
   const GongJu_Lan({
     super.key,
     this.anXia_DuQu,
-    this.anXia_YingYong,
     this.anXia_BeiFen,
+    this.anXia_HuiFu,
     this.anXia_QuXiao,
-    this.anXia_DaoRu,
-    this.anXia_DaoChu,
     this.anXia_TuiChu,
     this.zhengZai_JiaZai = false,
     this.ciTie_ShuLiang = 0,
@@ -48,53 +44,30 @@ class GongJu_Lan extends StatelessWidget {
             anXia: zhengZai_JiaZai ? null : anXia_DuQu,
             context: context,
           ),
-          const SizedBox(width: 4),
-          _JianZao_AnNiu(
-            tuBiao: Icons.send,
-            wenZi: '应用',
-            tiShi: '应用布局到开始屏幕 (Ctrl+S)',
-            anXia: zhengZai_JiaZai ? null : anXia_YingYong,
-            context: context,
-            qiangDiao: true,
-          ),
-          const SizedBox(width: 4),
+          const SizedBox(width: 8),
           _JianZao_AnNiu(
             tuBiao: Icons.backup_outlined,
             wenZi: '备份',
-            tiShi: '备份当前布局（注册表+文件）(Ctrl+B)',
+            tiShi: '备份当前布局到文件夹 (Ctrl+B)',
             anXia: zhengZai_JiaZai ? null : anXia_BeiFen,
             context: context,
+            qiangDiao: true,
           ),
-          const SizedBox(width: 4),
+          const SizedBox(width: 8),
+          _JianZao_AnNiu(
+            tuBiao: Icons.restore,
+            wenZi: '恢复',
+            tiShi: '从备份文件夹恢复布局 (Ctrl+R)',
+            anXia: zhengZai_JiaZai ? null : anXia_HuiFu,
+            context: context,
+            qiangDiao: true,
+          ),
+          const SizedBox(width: 8),
           _JianZao_AnNiu(
             tuBiao: Icons.undo,
             wenZi: '撤销',
             tiShi: '撤销编辑，恢复到上次读取的状态 (Ctrl+Z)',
             anXia: zhengZai_JiaZai ? null : anXia_QuXiao,
-            context: context,
-          ),
-
-          const SizedBox(width: 16),
-          Container(
-            width: 1,
-            height: 28,
-            color: zhuti.colorScheme.outlineVariant,
-          ),
-          const SizedBox(width: 16),
-
-          _JianZao_AnNiu(
-            tuBiao: Icons.file_upload_outlined,
-            wenZi: '导入 XML',
-            tiShi: '导入布局 XML 文件到编辑器 (Ctrl+O)',
-            anXia: zhengZai_JiaZai ? null : anXia_DaoRu,
-            context: context,
-          ),
-          const SizedBox(width: 4),
-          _JianZao_AnNiu(
-            tuBiao: Icons.file_download_outlined,
-            wenZi: '导出 XML',
-            tiShi: '导出编辑器中的布局为 XML 文件 (Ctrl+E)',
-            anXia: zhengZai_JiaZai ? null : anXia_DaoChu,
             context: context,
           ),
 
